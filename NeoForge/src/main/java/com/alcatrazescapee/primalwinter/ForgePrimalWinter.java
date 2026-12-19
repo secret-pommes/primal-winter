@@ -72,8 +72,17 @@ public final class ForgePrimalWinter
                 }
             });
         });
-        EVENT_BUS.addListener((ModConfigEvent.Loading event) -> CONFIG.updateCaches());
-        EVENT_BUS.addListener((ModConfigEvent.Reloading event) -> CONFIG.updateCaches());
+        EVENT_BUS.addListener((ModConfigEvent.Loading event) -> {
+            if (event.getConfig().getType() == ModConfig.Type.CLIENT) {
+                CONFIG.updateCaches();
+            }
+        });
+        EVENT_BUS.addListener((ModConfigEvent.Reloading event) -> {
+            if (event.getConfig().getType() == ModConfig.Type.CLIENT) {
+                CONFIG.updateCaches();
+            }
+        });
+        
         BIOME_MODIFIERS.register(EVENT_BUS);
 
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> EventHandler.registerCommands(event.getDispatcher()));
